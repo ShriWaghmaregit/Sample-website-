@@ -1,0 +1,6 @@
+{
+  "name": "Aarogya Multispeciality Clinic",
+  "description": "Multilingual clinic demo website for doctors in Maharashtra with Registration Certificate, Official Rate Card, Live Token display, Appointment Booking, WhatsApp integration, and Admin Demo panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

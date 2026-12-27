@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), var(--font-devanagari), "Inter", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-heading: var(--font-poppins), var(--font-devanagari), "Poppins", "Noto Sans Devanagari", system-ui, sans-serif;
+  --color-teal-deep: #0F766E;
+  --color-teal-dark: #115E59;
+  --color-mint-soft: #ECFDF5;
+  --color-cta-orange: #F97316;
+  --color-cta-orange-dark: #EA580C;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FFFFFF;
+  color: #0F172A;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-poppins), var(--font-devanagari), system-ui, sans-serif;
+}
+
+/* Official certificate border guilloche pattern */
+.certificate-frame {
+  background-color: #FFFDF8;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(15, 118, 110, 0.03) 0%, transparent 70%),
+    linear-gradient(to right, rgba(15, 118, 110, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 118, 110, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px, 28px 28px;
+}
+
+/* Ensure bottom bar never hides anchor targets on mobile */
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+/* Soft blinking glow for Live Token digital display number */
+@keyframes token-glow {
+  0%, 100% {
+    text-shadow: 0 0 8px rgba(153, 246, 228, 0.25);
+    opacity: 1;
+  }
+  50% {
+    text-shadow: 0 0 22px rgba(153, 246, 228, 0.85), 0 0 36px rgba(20, 184, 166, 0.5);
+    opacity: 0.92;
+  }
+}
+
+.animate-token-glow {
+  animation: token-glow 2.2s ease-in-out infinite;
+}
+
+/* Gentle attention pulse for floating WhatsApp button */
+@keyframes gentle-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 10px 25px -5px rgba(15, 118, 110, 0.45), 0 0 0 0 rgba(16, 185, 129, 0.45);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 12px 28px -5px rgba(15, 118, 110, 0.55), 0 0 0 10px rgba(16, 185, 129, 0);
+  }
+}
+
+.animate-gentle-pulse {
+  animation: gentle-pulse 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-token-glow,
+  .animate-gentle-pulse {
+    animation: none;
+  }
+}
